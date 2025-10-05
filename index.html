@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZERIX.3X</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto+Condensed:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.cdnfonts.com/css/road-rage" rel="stylesheet">
+    <link href="https://fonts.cdnfonts.com/css/lemon-milk" rel="stylesheet">
+    <style>
+        :root {
+            --background-color: #121212;
+            --card-color: #202020;
+            --accent-color: #f97316; /* Orange theme */
+            --border-color: rgba(249, 115, 22, 0.3);
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-primary);
+        }
+        #bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            filter: brightness(0.4); /* Dim the video */
+        }
+        .main-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            background-color: rgba(0,0,0,0.5); /* Semi-transparent overlay for readability */
+        }
+        .pro-card {
+            background-color: var(--card-color);
+            border: 1px solid #333;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            max-width: 550px;
+            width: 100%;
+            overflow: hidden;
+        }
+        .pro-step {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.75rem;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: 1px solid transparent;
+            text-align: center;
+        }
+        .btn-primary {
+            background: var(--accent-color);
+            color: var(--text-primary);
+            box-shadow: 0 0 15px rgba(249, 115, 22, 0.4);
+        }
+        .btn-primary:hover {
+            background: #fb923c;
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(249, 115, 22, 0.6);
+        }
+        .btn-transparent {
+            background-color: transparent;
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+        }
+        .btn-transparent:hover {
+            background-color: var(--accent-color);
+            color: var(--text-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(249, 115, 22, 0.6);
+        }
+        .btn-premium {
+            background: linear-gradient(145deg, #f7d025, #e6ac00);
+            color: #4a2c0f;
+            font-family: 'Roboto Condensed', sans-serif;
+            font-weight: 700;
+            border: 1px solid #f0c419;
+            box-shadow: 0 0 8px rgba(255, 215, 0, 0.6), 0 0 12px rgba(255, 215, 0, 0.4);
+            text-shadow: 0px 1px 1px rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+        }
+        .btn-premium::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.5) 50%, rgba(255, 255, 255, 0) 100%);
+            transform: translateX(-110%) skewX(-25deg);
+            animation: shine 2.5s infinite;
+        }
+        @keyframes shine {
+            0% { transform: translateX(-110%) skewX(-25deg); }
+            50% { transform: translateX(110%) skewX(-25deg); }
+            100% { transform: translateX(110%) skewX(-25deg); }
+        }
+        .btn-premium:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 16px rgba(255, 215, 0, 0.8), 0 0 24px rgba(255, 215, 0, 0.6);
+        }
+        .btn-secondary {
+            background-color: #333;
+            color: var(--text-secondary);
+            border: 1px solid #444;
+        }
+        .btn-secondary:hover {
+            background-color: #444;
+            color: var(--text-primary);
+        }
+        .btn-instagram {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: var(--text-primary);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .btn-instagram:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+        .input-field {
+            width: 100%;
+            padding: 0.8rem 1.25rem;
+            border-radius: 0.5rem;
+            background-color: #121212;
+            border: 1px solid #444;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .input-field:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px var(--border-color);
+        }
+        .hidden { display: none; }
+        .sensitivity-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .sensitivity-item {
+            background-color: #2a2a2a;
+            border-radius: 0.5rem;
+            text-align: center;
+        }
+        .sensitivity-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .sensitivity-value {
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+        .brand-suggestion-btn {
+            background-color: #333;
+            color: var(--text-secondary);
+            border-radius: 9999px;
+            padding: 0.3rem 1rem;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+        .brand-suggestion-btn:hover {
+            background-color: var(--accent-color);
+            color: var(--text-primary);
+        }
+        .profile-pic {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 3px solid var(--accent-color);
+            margin: 0 auto 1.5rem auto;
+            object-fit: cover;
+        }
+        .accent-text {
+            color: var(--accent-color);
+            font-family: 'Lemon/Milk', sans-serif;
+        }
+        .top-branding {
+            position: fixed;
+            top: 1.5rem;
+            right: 2rem;
+            font-family: 'Road Rage', sans-serif;
+            font-size: 2.25rem;
+            color: #ffedd5; /* Light Orange */
+            text-shadow: 
+                0 0 5px rgba(249, 115, 22, 0.8),
+                0 0 15px rgba(249, 115, 22, 0.6),
+                0 0 30px rgba(249, 115, 22, 0.4);
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+        @media (max-width: 640px) {
+            .top-branding {
+                font-size: 1.75rem;
+                top: 1rem;
+                right: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <audio id="result-song" loop>
+        <source src="https://cdn.discordapp.com/attachments/1418680285490446346/1424359574579843143/MONTAGEM_XONADA_Super_Slowed__Reverb_BRAZILIAN_PHONK.mp3?ex=68e3a9b9&is=68e25839&hm=4558658f7f0e0bbc4b231dc01f013fc94ff973d455dd7b96165ce9cdc3cdbf96&" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    <video id="bg-video" autoplay loop muted playsinline poster="https://placehold.co/1920x1080/121212/f97316?text=Loading...">
+        <source src="https://cdn.discordapp.com/attachments/1418680285490446346/1424344249716965427/4K_Zenitsu_-_Well_Wallpaper.mp4?ex=68e39b74&is=68e249f4&hm=92930eb9c67aaacdc270e6cc31f57c17f05d680df4803452a2deb4af5fbb8261&" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <div class="main-container">
+        <div class="top-branding">ZERIX.3X</div>
+        <!-- Responsive padding on the card -->
+        <div class="pro-card p-6 sm:p-10">
+
+            <!-- Step 1: Search -->
+            <div id="pro-step-1" class="pro-step">
+                <div class="text-center">
+                    <!-- Responsive heading and paragraph text -->
+                    <h1 class="text-3xl sm:text-4xl font-bold mb-6 accent-text">Unlock Your Headshot</h1>
+                </div>
+                <div class="flex flex-wrap justify-center gap-2 mb-6">
+                     <button class="brand-suggestion-btn">iPhone</button>
+                     <button class="brand-suggestion-btn">Samsung</button>
+                     <button class="brand-suggestion-btn">Xiaomi</button>
+                     <button class="brand-suggestion-btn">Realme</button>
+                     <button class="brand-suggestion-btn">Vivo</button>
+                </div>
+                <div class="relative mb-4">
+                    <input type="text" id="mobileModel" class="input-field pl-10" placeholder="Enter your device model">
+                    <svg class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                </div>
+                <button id="searchBtn" class="btn btn-transparent w-full">Find My Settings</button>
+                 <button class="btn btn-premium w-full mt-4" data-action="show-premium">Get Premium Sensi</button>
+            </div>
+
+            <!-- Step 2: RAM -->
+            <div id="pro-step-2" class="pro-step hidden">
+                <div class="text-center">
+                    <!-- Responsive heading and paragraph text -->
+                    <h2 class="text-2xl sm:text-3xl font-semibold mb-2">Device Optimization</h2>
+                    <p class="text-sm sm:text-base text-slate-300 mb-6">Select your device's RAM for settings fine-tuned to your hardware's performance.</p>
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                    <button class="btn btn-secondary ram-btn" data-ram="2">2 GB</button>
+                    <button class="btn btn-secondary ram-btn" data-ram="3">3 GB</button>
+                    <button class="btn btn-secondary ram-btn" data-ram="4">4 GB</button>
+                    <button class="btn btn-secondary ram-btn" data-ram="6">6 GB</button>
+                    <button class="btn btn-secondary ram-btn" data-ram="8">8 GB</button>
+                    <button class="btn btn-secondary ram-btn" data-ram="12">12+ GB</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Follow -->
+            <div id="pro-step-3" class="pro-step hidden">
+                <div class="text-center">
+                    <img src="https://i.ibb.co/M5j3Jgdd/zerix-logo.webp" alt="Profile Picture" class="profile-pic">
+                    <!-- Responsive heading and paragraph text -->
+                    <h2 class="text-2xl sm:text-3xl font-semibold mb-2">Settings Unlocked!</h2>
+                    <p class="text-sm sm:text-base text-slate-300 mb-6">One final step. Follow us for exclusive pro tips and get instant access to your settings.</p>
+                    <a href="https://www.instagram.com/zerix.3x?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" id="followLink" class="btn btn-instagram w-full">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        <span>Follow on Instagram</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Step 4: Results -->
+            <div id="pro-step-results" class="pro-step hidden">
+                 <div class="text-center">
+                    <!-- Responsive heading and paragraph text -->
+                    <h2 class="text-2xl sm:text-3xl font-bold accent-text">Your Pro Settings</h2>
+                    <p class="text-sm sm:text-base text-slate-300 mb-4" id="deviceInfo">For <span id="modelDisplay" class="font-bold text-white"></span> with <span id="ramDisplay" class="font-bold text-white"></span> GB RAM</p>
+                </div>
+                <div class="sensitivity-grid">
+                    <!-- Responsive padding and text size -->
+                    <div class="sensitivity-item p-3 sm:p-5"><p class="sensitivity-label text-xs sm:text-sm">General</p><p id="sensi-general" class="sensitivity-value text-3xl sm:text-4xl">0</p></div>
+                    <div class="sensitivity-item p-3 sm:p-5"><p class="sensitivity-label text-xs sm:text-sm">Red Dot</p><p id="sensi-redDot" class="sensitivity-value text-3xl sm:text-4xl">0</p></div>
+                    <div class="sensitivity-item p-3 sm:p-5"><p class="sensitivity-label text-xs sm:text-sm">2x Scope</p><p id="sensi-2x" class="sensitivity-value text-3xl sm:text-4xl">0</p></div>
+                    <div class="sensitivity-item p-3 sm:p-5"><p class="sensitivity-label text-xs sm:text-sm">4x Scope</p><p id="sensi-4x" class="sensitivity-value text-3xl sm:text-4xl">0</p></div>
+                    <div class="sensitivity-item p-3 sm:p-5"><p class="sensitivity-label text-xs sm:text-sm">Sniper</p><p id="sensi-sniper" class="sensitivity-value text-3xl sm:text-4xl">0</p></div>
+                    <div class="sensitivity-item p-3 sm:p-5"><p class="sensitivity-label text-xs sm:text-sm">Free Look</p><p id="sensi-freeLook" class="sensitivity-value text-3xl sm:text-4xl">0</p></div>
+                </div>
+                <a href="https://discord.gg/Xp4y75tD" target="_blank" class="btn btn-primary w-full mt-6">Join Pro Discord</a>
+                <button class="btn btn-premium w-full mt-4" data-action="show-premium">Upgrade to Premium</button>
+            </div>
+
+            <!-- New Premium Page -->
+            <div id="pro-step-premium" class="pro-step hidden">
+                <div class="text-center">
+                    <h1 class="text-3xl sm:text-4xl font-bold mb-2 accent-text">Premium Headshot Settings</h1>
+                    <p class="text-sm sm:text-base text-slate-300 mb-6">Gain the ultimate advantage with settings used by top-tier players.</p>
+                </div>
+
+                <div class="mt-6 flex flex-col sm:flex-row gap-4">
+                    <a href="https://wa.me/qr/ROQ7X5LUEPRLP1" target="_blank" class="btn btn-primary w-full">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-smartphone"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                        <span>Mobile Sensi</span>
+                    </a>
+                    <a href="https://wa.me/qr/ROQ7X5LUEPRLP1" target="_blank" class="btn btn-primary w-full">
+                       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-monitor"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                        <span>PC Sensi</span>
+                    </a>
+                </div>
+
+                <!-- Description -->
+                <div class="mt-8 text-left bg-black/30 p-4 rounded-lg">
+                     <h3 class="text-lg sm:text-xl font-semibold text-white mb-4">What's Included in Premium:</h3>
+                     <div class="mb-4">
+                        <h4 class="font-semibold text-orange-400">Mobile Sensi Package:</h4>
+                        <ul class="list-disc list-inside space-y-1 text-slate-300 text-sm mt-1">
+                            <li><strong>Full Device Optimization:</strong> Unlock your phone's true potential with our guide to Developer Options.</li>
+                            <li><strong>TalkBack Speed Settings:</strong> Enhance touch response and screen sensitivity for lightning-fast reactions.</li>
+                            <li><strong>Perfect In-Game Sensi:</strong> Custom-tuned sensitivity for hitting headshots consistently.</li>
+                        </ul>
+                     </div>
+                     <div>
+                        <h4 class="font-semibold text-orange-400">PC Sensi Package:</h4>
+                        <ul class="list-disc list-inside space-y-1 text-slate-300 text-sm mt-1">
+                            <li><strong>Complete PC Optimization:</strong> Boost your FPS and reduce input lag with our performance tweaks.</li>
+                            <li><strong>Perfect X & Y Axis Sensi:</strong> Master precise mouse control with perfectly balanced horizontal and vertical sensitivity.</li>
+                            <li><strong>Emulator-Specific Settings:</strong> Fine-tuned for popular emulators to ensure smooth gameplay.</li>
+                        </ul>
+                     </div>
+                </div>
+                
+                <a href="https://wa.me/qr/ROQ7X5LUEPRLP1" target="_blank" class="btn btn-premium w-full mt-6">Contact on WhatsApp</a>
+                <button id="backBtn" class="btn btn-secondary w-full mt-3">Go Back</button>
+            </div>
+
+        </div>
+        <footer class="text-center mt-8 text-slate-400 text-sm sm:text-base">
+            <p>&copy; 2025 ZERIX.3X All Rights Reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        const steps = {
+            step1: document.getElementById('pro-step-1'),
+            step2: document.getElementById('pro-step-2'),
+            step3: document.getElementById('pro-step-3'),
+            results: document.getElementById('pro-step-results'),
+            premium: document.getElementById('pro-step-premium')
+        };
+
+        const mobileModelInput = document.getElementById('mobileModel');
+        const searchBtn = document.getElementById('searchBtn');
+        const ramButtons = document.querySelectorAll('.ram-btn');
+        const followLink = document.getElementById('followLink');
+        const suggestionButtons = document.querySelectorAll('.brand-suggestion-btn');
+        const premiumButtons = document.querySelectorAll('[data-action="show-premium"]');
+        const backBtn = document.getElementById('backBtn');
+
+        let userModel = '';
+        let userRam = '';
+        let lastStep = 'step1'; 
+
+        function showStep(stepName) {
+            // Simple function to hide all steps and show the target one.
+            Object.values(steps).forEach(step => step.classList.add('hidden'));
+            if (steps[stepName]) {
+                steps[stepName].classList.remove('hidden');
+            }
+        }
+        
+        suggestionButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                mobileModelInput.value = button.textContent + ' ';
+                mobileModelInput.focus();
+            });
+        });
+
+        searchBtn.addEventListener('click', () => {
+            userModel = mobileModelInput.value;
+            if (userModel.trim() === '') {
+                const existingMsg = document.querySelector('.error-message');
+                if (existingMsg) return;
+
+                const errorMsg = document.createElement('div');
+                errorMsg.textContent = 'Please enter a device model.';
+                errorMsg.className = 'error-message text-red-400 text-sm mt-2 text-center';
+                searchBtn.after(errorMsg);
+                setTimeout(() => { errorMsg.remove(); }, 3000);
+                return;
+            }
+            showStep('step2');
+        });
+
+        ramButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                userRam = button.getAttribute('data-ram');
+                showStep('step3');
+            });
+        });
+
+        followLink.addEventListener('click', function(event) {
+            if (this.dataset.countdownRunning) {
+                event.preventDefault();
+                return;
+            }
+            this.dataset.countdownRunning = 'true';
+
+            const originalContent = this.innerHTML;
+            const buttonSpan = this.querySelector('span');
+            
+            this.classList.add('opacity-70');
+            this.style.pointerEvents = 'none';
+
+            let countdown = 5;
+            buttonSpan.textContent = `Continuing in ${countdown}...`;
+
+            const interval = setInterval(() => {
+                countdown--;
+                if(countdown > 0){
+                    buttonSpan.textContent = `Continuing in ${countdown}...`;
+                } else {
+                     buttonSpan.textContent = `Unlocking...`;
+                }
+                if (countdown < 0) {
+                    clearInterval(interval);
+                }
+            }, 1000);
+
+            setTimeout(() => {
+                generateAndDisplaySensi();
+                showStep('results');
+                
+                this.innerHTML = originalContent;
+                this.classList.remove('opacity-70');
+                this.style.pointerEvents = 'auto';
+                delete this.dataset.countdownRunning;
+
+            }, 5000);
+        });
+        
+        premiumButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Find the currently active step and save its ID before showing the premium page.
+                const activeStep = document.querySelector('.pro-step:not(.hidden)');
+                if (activeStep) {
+                    lastStep = activeStep.id.replace('pro-step-', '');
+                }
+                showStep('premium');
+            });
+        });
+
+        backBtn.addEventListener('click', () => {
+            // Go back to whatever the last saved step was.
+            showStep(lastStep);
+        });
+
+        function generateAndDisplaySensi() {
+            document.getElementById('modelDisplay').textContent = userModel;
+            document.getElementById('ramDisplay').textContent = userRam;
+
+            const baseRam = parseInt(userRam);
+            
+            let modelHash = 0;
+            for (let i = 0; i < userModel.length; i++) {
+                modelHash += userModel.charCodeAt(i);
+            }
+
+            const cap = (val) => Math.min(Math.max(val, 80), 200);
+
+            let general = 175 + baseRam + ((modelHash % 11) - 5);
+            let redDot = 180 + Math.floor(baseRam / 2) + ((modelHash % 9) - 4);
+            let twoX = 178 + baseRam + ((modelHash % 13) - 6);
+            let fourX = 172 + baseRam + ((modelHash % 15) - 7);
+            let sniper = 140 + Math.floor(baseRam * 1.5) + ((modelHash % 17) - 8);
+            let freeLook = 150 + Math.floor(baseRam * 2) + ((modelHash % 19) - 9);
+
+            document.getElementById('sensi-general').textContent = cap(Math.round(general));
+            document.getElementById('sensi-redDot').textContent = cap(Math.round(redDot));
+            document.getElementById('sensi-2x').textContent = cap(Math.round(twoX));
+            document.getElementById('sensi-4x').textContent = cap(Math.round(fourX));
+            document.getElementById('sensi-sniper').textContent = cap(Math.round(sniper));
+            document.getElementById('sensi-freeLook').textContent = cap(Math.round(freeLook));
+            
+            // Play the background song
+            const song = document.getElementById('result-song');
+            song.play().catch(error => {
+                console.log("Audio play was prevented by browser.", error);
+            });
+        }
+    </script>
+</body>
+</html>
+
+
+
